@@ -1,8 +1,8 @@
 # NBA Shooting Efficiency vs Volume Analysis (2025–26 Season)
 
-This project analyzes NBA players' shooting efficiency and shot volume using Python, using real data from the 2025–26 NBA regular season up to the All-Star break.
+This project analyzes NBA players' shooting efficiency and shooting volume using Python, based on real data from the 2025–26 NBA regular season up to the All-Star break.
 
-The objective is to identify key players based on their scoring efficiency, shooting volume, and overall scoring impact using data visualization and a custom scoring metric.
+The analysis focuses on identifying impactful scorers by combining shooting efficiency and shot volume into a single metric.
 
 ---
 
@@ -10,19 +10,18 @@ The objective is to identify key players based on their scoring efficiency, shoo
 
 The dataset (`data.csv`) contains player statistics from the 2025–26 NBA regular season up to the All-Star break.
 
-Source: Basketball Reference
+Source: Basketball Reference  
+https://www.basketball-reference.com/leagues/NBA_2026_per_game.html
 
-Relevant columns include:
+Relevant columns used in this project include:
 
-- Player — Player name  
-- Team — Team abbreviation  
-- FGA — Field Goal Attempts per Game  
-- FG% — Field Goal Percentage  
-- PTS — Points per Game  
-- FTA — Free Throw Attempts per Game  
-- MP — Minutes per Game  
+- Player — player name  
+- Team — team abbreviation  
+- FGA — field goal attempts per game  
+- FG% — field goal percentage  
+- PTS — points per game  
 
-To ensure meaningful comparisons, the analysis focuses on players with more than 5 field goal attempts per game.
+For the analysis, only players with more than **5 field goal attempts per game** are considered to ensure meaningful comparisons.
 
 ---
 
@@ -32,87 +31,67 @@ This project introduces a custom metric called **Score**, defined as:
 
 Score = FG% × FGA
 
-This metric combines two key scoring factors:
+This metric combines:
 
 - Shooting efficiency (FG%)
 - Shooting volume (FGA)
 
-This allows identification of players who are both efficient and heavily involved in scoring.
+The goal is to highlight players who maintain strong efficiency while taking a large number of shots.
 
-A higher Score indicates a more impactful scorer.
-
----
-
-## Project Structure
-
-nba-shooting-efficiency-analysis/
-│
-├── data.csv
-├── score_level_analysis.py
-├── key_players_analysis.py
-└── README.md
+A higher Score indicates a player who scores efficiently with significant offensive involvement.
 
 ---
 
-## score_level_analysis.py — Interactive Visualization
+## Visualization
 
-This script generates an interactive scatter plot using Plotly.
+The script generates an **interactive scatter plot** using Plotly.
 
-Features:
+Each point represents an NBA player:
 
-- Each point represents an NBA player  
-- X-axis: Field Goal Attempts per Game (FGA)  
-- Y-axis: Field Goal Percentage (FG%)  
-- Color scale represents the Score level  
-- Hover functionality shows detailed player statistics  
-- Includes an explanation of the Score metric  
+- **X-axis:** Field Goal Attempts per Game (FGA)  
+- **Y-axis:** Field Goal Percentage (FG%)  
+- **Color scale:** Score level  
 
-This visualization helps identify scoring efficiency patterns across the league.
+Features of the visualization:
 
-Run with:
+- Interactive hover showing player statistics
+- Color scale representing scoring impact
+- Quadrant lines representing league averages
 
-    py score_level_analysis.py
+This allows quick identification of players who combine high efficiency with high shot volume.
 
 ---
 
-## key_players_analysis.py — Quadrant Analysis
+## How to Run
 
-This script generates a professional quadrant-based visualization using Matplotlib.
+Install the required libraries:
 
-Players are divided into four categories based on league averages:
+```bash
+pip install pandas plotly
+```
 
-- Elite scorers  
-  High efficiency and high volume  
+Run the script:
 
-- Efficient, low-volume players  
-  High efficiency but lower shooting volume  
+```bash
+py score_level_analysis.py
+```
 
-- High-volume inefficient players  
-  High volume but lower efficiency  
-
-- Low-impact scorers  
-  Lower efficiency and lower volume  
-
-The script automatically identifies and labels key players, including:
-
-- Best overall scorer (highest Score)  
-- Most efficient shooter  
-- Highest volume shooter  
-- Least efficient high-volume shooter  
-- Worst overall scorer  
-
-Run with:
-
-    py key_players_analysis.py
+The script will generate an interactive visualization in your browser.
 
 ---
 
 ## Technologies Used
 
-- Python  
-- pandas  
-- matplotlib  
-- plotly  
+- Python
+- pandas
+- plotly
+
+---
+
+## Season Analyzed
+
+NBA 2025–26 Regular Season  
+Data includes games played up to the **All-Star break**.
 
 ---
 
@@ -120,31 +99,14 @@ Run with:
 
 This project was created as a first sports analytics project to:
 
-- Practice analyzing real NBA data  
-- Learn data visualization techniques  
-- Explore scoring efficiency metrics  
-- Build a portfolio project for future work in data science and sports analytics  
-
----
-
-## Season Analyzed
-
-NBA 2025–26 Regular Season  
-Data includes games played up to the All-Star break.
-
----
-
-## Future Improvements
-
-Possible next steps include:
-
-- Using True Shooting Percentage (TS%)  
-- Comparing multiple seasons  
-- Creating player similarity analysis  
-- Building predictive performance models  
+- Practice analyzing real NBA data
+- Learn data visualization with Python
+- Explore scoring efficiency metrics
+- Build a sports analytics portfolio project
 
 ---
 
 ## Author
 
-First sports analytics project using real NBA data.
+Aron González
+Sports analytics and artificial intelligence student
