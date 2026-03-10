@@ -109,4 +109,5 @@ This project was created as a first sports analytics project to:
 ## Author
 
 Aron González
+
 Sports analytics and artificial intelligence student
