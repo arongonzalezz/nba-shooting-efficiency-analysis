@@ -62,6 +62,24 @@ This allows quick identification of players who combine high efficiency with hig
 
 ---
 
+## Quadrant Reference Lines
+
+The chart includes two dashed reference lines representing league averages:
+
+- **Vertical line:** average Field Goal Attempts per Game (FGA)
+- **Horizontal line:** average Field Goal Percentage (FG%)
+
+These lines divide the chart into four conceptual areas:
+
+- **Top right:** high efficiency, high volume  
+- **Top left:** high efficiency, lower volume  
+- **Bottom right:** lower efficiency, high volume  
+- **Bottom left:** lower efficiency, lower volume  
+
+While the main metric used in the analysis is the **Score (FG% × FGA)**, these reference lines help visually interpret how players compare to league averages in both efficiency and shot volume.
+
+---
+
 ## How to Run
 
 Install the required libraries:
