@@ -2,21 +2,21 @@ import pandas as pd
 import plotly.express as px
 
 # =========================
-# CARGAR DATOS
+# LOAD DATASET
 # =========================
 
 df = pd.read_csv("data.csv")
 df = df[df["FGA"] > 5]
 
-# calcular Score
+# calculate scoring metric (Score = FG% × FGA)
 df["Score"] = df["FG%"] * df["FGA"]
 
-# promedios
+# calculate league averages for FGA and FG%
 avg_fga = df["FGA"].mean()
 avg_fg = df["FG%"].mean()
 
 # =========================
-# CREAR GRÁFICO
+# CREATE CHART
 # =========================
 
 fig = px.scatter(
@@ -30,12 +30,12 @@ fig = px.scatter(
     title="NBA Shooting Efficiency vs Volume"
 )
 
-# líneas cuadrantes
+# quadrant reference lines
 fig.add_vline(x=avg_fga, line_dash="dash", line_color="black")
 fig.add_hline(y=avg_fg, line_dash="dash", line_color="black")
 
 # =========================
-# EXPLICACIÓN DEL SCORE
+# SCORE EXPLANATION
 # =========================
 
 fig.add_annotation(
@@ -56,7 +56,7 @@ fig.add_annotation(
     borderwidth=1
 )
 
-# estética
+# chart aesthetics
 fig.update_layout(
     template="plotly_white",
     width=900,
@@ -64,5 +64,5 @@ fig.update_layout(
     coloraxis_colorbar=dict(title="Score level")
 )
 
-# mostrar
+# show
 fig.show()
