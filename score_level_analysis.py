@@ -64,6 +64,5 @@ fig.update_layout(
     coloraxis_colorbar=dict(title="Score level")
 )
 
-# mostrar y guardar
+# mostrar
 fig.show()
-fig.write_html("interactive_final.html")
